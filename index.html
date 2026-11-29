@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>REFINED.</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="container-fluid telefono">
+  <img src="imagenes/logo.jpg" id="logo-esquina" class="logo-esquina" alt="REFINED">
+  <header class="d-flex justify-content-end">
+    <span class="bolsa-icono oculto" id="bolsa-header">🛍️ <b id="contador-bolsa">0</b></span>
+  </header>
+
+  <!-- LOGIN -->
+  <section id="pantalla-login" class="pantalla activa">
+    <p class="etiqueta">● BIENVENIDO A REFINED</p>
+    <h1>INICIA SESIÓN</h1>
+    <p class="sub">Para ver la colección y hacer tu pedido.</p>
+    <label class="form-label">Correo</label>
+    <input id="login-correo" type="email" class="form-control" placeholder="tu@correo.com">
+    <label class="form-label">Contraseña</label>
+    <input id="login-clave" type="password" class="form-control" placeholder="Tu contraseña">
+    <div id="aviso-login" class="aviso-linea">❗ Correo o contraseña incorrectos</div>
+    <div id="aviso-intentos" class="aviso-linea rojo"></div>
+    <button class="btn btn-crema grande w-100" id="btn-login" onclick="iniciarSesion()">Entrar →</button>
+    <div class="d-flex justify-content-between mt-3">
+      <b class="link" onclick="abrirRecuperar()">¿Olvidaste tu contraseña?</b>
+      <b class="link" onclick="irA('registro')">Regístrate aquí →</b>
+    </div>
+    <p class="texto-centro pequeno mt-3">Te quedan <b id="intentos-restantes">3</b> intentos</p>
+  </section>
+
+  <!-- RECUPERAR -->
+  <div id="modal-recuperar" class="modal">
+    <div class="modal-caja">
+      <div class="d-flex justify-content-between align-items-center"><h2>Recuperar contraseña</h2><button class="btn-x" onclick="cerrarRecuperar()">X</button></div>
+      <p class="sub">Escribe tu correo registrado y pon tu nueva contraseña.</p>
+      <label class="form-label">Correo registrado</label>
+      <input id="rec-correo" type="email" class="form-control" placeholder="tu@correo.com">
+      <label class="form-label">Nueva contraseña</label>
+      <input id="rec-nueva-clave" type="password" class="form-control" placeholder="Nueva contraseña">
+      <div id="aviso-recuperar" class="aviso-linea"></div>
+      <button class="btn btn-crema grande w-100" onclick="recuperarContrasena()">Cambiar contraseña →</button>
+    </div>
+  </div>
+
+  <!-- REGISTRO -->
+  <section id="pantalla-registro" class="pantalla">
+    <button class="btn-volver" onclick="irA('login')">←</button>
+    <p class="etiqueta">● CREA TU CUENTA</p>
+    <h1>REGÍSTRATE</h1>
+    <p class="sub">Es gratis y toma 1 minuto. Tu cuenta queda guardada.</p>
+    <label class="form-label">Nombre completo</label>
+    <input id="reg-nombre" class="form-control" placeholder="Tu nombre">
+    <label class="form-label">Correo</label>
+    <input id="reg-correo" type="email" class="form-control" placeholder="tu@correo.com">
+    <label class="form-label">Contraseña</label>
+    <input id="reg-clave" type="password" class="form-control" placeholder="Crea una contraseña">
+    <div id="aviso-registro" class="aviso-linea">❗ Completa todos los campos</div>
+    <button class="btn btn-crema grande w-100" onclick="registrar()">Crear cuenta →</button>
+    <p class="texto-centro mt-3">¿Ya tienes cuenta? <b class="link" onclick="irA('login')">Inicia sesión</b></p>
+  </section>
+
+  <!-- INICIO -->
+  <section id="pantalla-inicio" class="pantalla">
+    <div class="hero">
+      <p class="etiqueta">● TU ESTILO SIN COMPLICACIONES</p>
+      <h1>Hola, <span id="nombre-usuario">👋</span><br>ENCUENTRA ESO QUE VA<br>CONTIGO.</h1>
+      <p class="desc">Elige lo que te gusta. <b>Nosotros lo hacemos fácil.</b></p>
+      <div class="d-flex gap-2 flex-wrap justify-content-center mt-3">
+        <button class="btn btn-crema" onclick="irA('catalogo')">Explorar colección →</button>
+        <button class="btn btn-borde" onclick="irA('catalogo')">Ver ofertas 🔥</button>
+      </div>
+      <div class="hero-stats">
+        <div><b>+2.500</b><span>Clientes felices</span></div>
+        <div><b>4.9 ⭐</b><span>Calificación</span></div>
+        <div><b>24h</b><span>Envío rápido</span></div>
+      </div>
+    </div>
+    <div class="redes">
+      <h3>SÍGUENOS Y ESCRÍBENOS</h3>
+      <p>Estamos para ayudarte en todo lo que necesites</p>
+      <div class="d-flex gap-2 flex-wrap justify-content-center">
+        <a href="https://www.facebook.com/share/1897HnsfR5/?mibextid=wwXIfr" target="_blank" class="btn-red facebook">📘 Facebook</a>
+        <a href="https://www.tiktok.com/@refined_offi.0508?is_from_webapp=1&sender_device=pc" target="_blank" class="btn-red tiktok">🎵 TikTok</a>
+        <a href="https://wa.me/573008386206" target="_blank" class="btn-red whatsapp">💬 WhatsApp</a>
+      </div>
+      <p class="redes-usuario">@refined_offi.0508 • REFINED. • SINCE 2026</p>
+    </div>
+    <div class="mision-vision">
+      <p class="etiqueta-mv">✦ NUESTRO ESLOGAN</p>
+      <p class="eslogan">“Tu estilo, sin complicaciones.”</p>
+      <div class="row g-3 text-start">
+        <div class="col-md-6"><div class="mv-card"><h3>🎯 Misión</h3><p>Acercar tecnología de calidad a todos, con productos bien seleccionados que equilibran calidad, funcionalidad y precio.</p><p class="mv-extra">Compra elegante, cercana y confiable, sin que lo bueno sea un lujo.</p></div></div>
+        <div class="col-md-6"><div class="mv-card"><h3>👀 Visión</h3><p>Ser la marca referente en Colombia en accesorios tecnológicos, por calidad a precio justo y excelente atención.</p><p class="mv-extra">Crecer, ampliar el catálogo y hacer que la elegancia esté al alcance de todos.</p></div></div>
+      </div>
+      <p class="mv-cierre">REFINED. • Encuentra eso que va contigo.</p>
+    </div>
+    <button class="btn-salir" onclick="cerrarSesion()">Cerrar sesión</button>
+  </section>
+
+  <!-- CATALOGO -->
+  <section id="pantalla-catalogo" class="pantalla">
+    <button class="btn-volver" onclick="irA('inicio')">←</button>
+    <h2>HECHOS PARA TI</h2>
+    <input class="buscador form-control" id="buscador" oninput="buscarProducto()" placeholder="🔍 ¿Qué estás buscando hoy?">
+    <div class="d-flex gap-2 flex-wrap justify-content-center my-3">
+      <button class="chip activo btn btn-sm" data-filtro="todos" onclick="filtrarCategoria('todos')">Todos</button>
+      <button class="chip btn btn-sm" data-filtro="audio" onclick="filtrarCategoria('audio')">🎧 Audio</button>
+      <button class="chip btn btn-sm" data-filtro="maletas" onclick="filtrarCategoria('maletas')">🎒 Maletas</button>
+      <button class="chip btn btn-sm" data-filtro="accesorios" onclick="filtrarCategoria('accesorios')">🕶️ Accesorios</button>
+      <button class="chip btn btn-sm" data-filtro="tecnologia" onclick="filtrarCategoria('tecnologia')">💻 Tecnología</button>
+      <button class="chip btn btn-sm" data-filtro="hogar" onclick="filtrarCategoria('hogar')">🍶 Hogar</button>
+    </div>
+    <p id="texto-resultados" class="texto-resultados">Mostrando todos los productos</p>
+    <div class="seccion-cat" data-seccion="audio"><h3 class="titulo-cat">🎧 Audio</h3><div class="row g-3">
+      <div class="col-6 col-lg-3"><div class="producto"><div class="img-prod"><img src="imagenes/audifonos.jpg"><span class="tag">Favorito</span></div><p class="marca">SOUND STUDIO</p><h3>Audífonos inalámbricos</h3><div class="precio-row"><b>$ 129.900</b><button class="btn-mas" onclick="agregar(129900,'Audífonos inalámbricos','imagenes/audifonos.jpg')">+</button></div></div></div>
+      <div class="col-6 col-lg-3"><div class="producto"><div class="img-prod"><img src="imagenes/audifonos2.jpg"><span class="tag">Nuevo</span></div><p class="marca">SOUND STUDIO</p><h3>Audífonos con micrófono</h3><div class="precio-row"><b>$ 89.900</b><button class="btn-mas" onclick="agregar(89900,'Audífonos con micrófono','imagenes/audifonos2.jpg')">+</button></div></div></div>
+      <div class="col-6 col-lg-3"><div class="producto"><div class="img-prod"><img src="imagenes/parlante.jpg"><span class="tag">Top</span></div><p class="marca">SOUND STUDIO</p><h3>Parlante Bluetooth portátil</h3><div class="precio-row"><b>$ 149.900</b><button class="btn-mas" onclick="agregar(149900,'Parlante Bluetooth portátil','imagenes/parlante.jpg')">+</button></div></div></div>
+      <div class="col-6 col-lg-3"><div class="producto"><div class="img-prod"><img src="imagenes/audifonos3.jpg"><span class="tag">Oferta</span></div><p class="marca">SOUND STUDIO</p><h3>Audífonos deportivos</h3><div class="precio-row"><b>$ 79.900</b><button class="btn-mas" onclick="agregar(79900,'Audífonos deportivos','imagenes/audifonos3.jpg')">+</button></div></div></div>
+    </div></div>
+    <div class="seccion-cat" data-seccion="maletas"><h3 class="titulo-cat">🎒 Maletas</h3><div class="row g-3">
+      <div class="col-6 col-lg-3"><div class="producto"><div class="img-prod"><img src="imagenes/mochila.jpg"><span class="tag">Nuevo</span></div><p class="marca">REFINED</p><h3>Maleta Escolar Sport Serie Miniso Beige</h3><div class="precio-row"><b>$ 109.000</b><button class="btn-mas" onclick="agregar(109000,'Maleta Escolar Sport Serie Miniso Beige','imagenes/mochila.jpg')">+</button></div></div></div>
+      <div class="col-6 col-lg-3"><div class="producto"><div class="img-prod"><img src="imagenes/mochila2.jpg"><span class="tag">Top</span></div><p class="marca">REFINED</p><h3>Mochila urbana negra</h3><div class="precio-row"><b>$ 95.000</b><button class="btn-mas" onclick="agregar(95000,'Mochila urbana negra','imagenes/mochila2.jpg')">+</button></div></div></div>
+      <div class="col-6 col-lg-3"><div class="producto"><div class="img-prod"><img src="imagenes/maleta-viaje.jpg"><span class="tag">Nuevo</span></div><p class="marca">REFINED</p><h3>Maleta de viaje grande</h3><div class="precio-row"><b>$ 189.900</b><button class="btn-mas" onclick="agregar(189900,'Maleta de viaje grande','imagenes/maleta-viaje.jpg')">+</button></div></div></div>
+      <div class="col-6 col-lg-3"><div class="producto"><div class="img-prod"><img src="imagenes/bolso.jpg"><span class="tag">Oferta</span></div><p class="marca">REFINED</p><h3>Bolso cruzado casual</h3><div class="precio-row"><b>$ 59.900</b><button class="btn-mas" onclick="agregar(59900,'Bolso cruzado casual','imagenes/bolso.jpg')">+</button></div></div></div>
+    </div></div>
+    <div class="seccion-cat" data-seccion="accesorios"><h3 class="titulo-cat">🕶️ Accesorios</h3><div class="row g-3">
+      <div class="col-6 col-lg-3"><div class="producto"><div class="img-prod"><img src="imagenes/lentesdesol.jpg"><span class="tag">Nuevo</span></div><p class="marca">REFINED</p><h3>Gafas de sol categoría 3 de senderismo</h3><div class="precio-row"><b>$ 75.000</b><button class="btn-mas" onclick="agregar(75000,'Gafas de sol categoría 3 de senderismo','imagenes/lentesdesol.jpg')">+</button></div></div></div>
+      <div class="col-6 col-lg-3"><div class="producto"><div class="img-prod"><img src="imagenes/gorra.jpg"><span class="tag">Nuevo</span></div><p class="marca">REFINED</p><h3>Gorra deportiva</h3><div class="precio-row"><b>$ 45.000</b><button class="btn-mas" onclick="agregar(45000,'Gorra deportiva','imagenes/gorra.jpg')">+</button></div></div></div>
+      <div class="col-6 col-lg-3"><div class="producto"><div class="img-prod"><img src="imagenes/reloj.jpg"><span class="tag">Top</span></div><p class="marca">REFINED</p><h3>Reloj digital deportivo</h3><div class="precio-row"><b>$ 119.900</b><button class="btn-mas" onclick="agregar(119900,'Reloj digital deportivo','imagenes/reloj.jpg')">+</button></div></div></div>
+      <div class="col-6 col-lg-3"><div class="producto"><div class="img-prod"><img src="imagenes/cinturon.jpg"><span class="tag">Nuevo</span></div><p class="marca">REFINED</p><h3>Cinturón de cuero</h3><div class="precio-row"><b>$ 49.900</b><button class="btn-mas" onclick="agregar(49900,'Cinturón de cuero','imagenes/cinturon.jpg')">+</button></div></div></div>
+    </div></div>
+    <div class="seccion-cat" data-seccion="tecnologia"><h3 class="titulo-cat">💻 Tecnología</h3><div class="row g-3">
+      <div class="col-6 col-lg-3"><div class="producto"><div class="img-prod"><img src="imagenes/portatil.jpg"><span class="tag">Nuevo</span></div><p class="marca">REFINED</p><h3>Portatil HP 2018</h3><div class="precio-row"><b>$ 250.000</b><button class="btn-mas" onclick="agregar(250000,'Portatil HP 2018','imagenes/portatil.jpg')">+</button></div></div></div>
+      <div class="col-6 col-lg-3"><div class="producto"><div class="img-prod"><img src="imagenes/teclado.jpg"><span class="tag">Oferta</span></div><p class="marca">REFINED</p><h3>Teclado inalámbrico</h3><div class="precio-row"><b>$ 69.900</b><button class="btn-mas" onclick="agregar(69900,'Teclado inalámbrico','imagenes/teclado.jpg')">+</button></div></div></div>
+      <div class="col-6 col-lg-3"><div class="producto"><div class="img-prod"><img src="imagenes/mouse.jpg"><span class="tag">Nuevo</span></div><p class="marca">REFINED</p><h3>Mouse inalámbrico</h3><div class="precio-row"><b>$ 39.900</b><button class="btn-mas" onclick="agregar(39900,'Mouse inalámbrico','imagenes/mouse.jpg')">+</button></div></div></div>
+      <div class="col-6 col-lg-3"><div class="producto"><div class="img-prod"><img src="imagenes/cargador.jpg"><span class="tag">Esencial</span></div><p class="marca">REFINED</p><h3>Cargador rápido 25W</h3><div class="precio-row"><b>$ 49.900</b><button class="btn-mas" onclick="agregar(49900,'Cargador rápido 25W','imagenes/cargador.jpg')">+</button></div></div></div>
+    </div></div>
+    <div class="seccion-cat" data-seccion="hogar"><h3 class="titulo-cat">🍶 Hogar</h3><div class="row g-3">
+      <div class="col-6 col-lg-3"><div class="producto"><div class="img-prod"><img src="imagenes/botella.jpg"><span class="tag">Esencial</span></div><p class="marca">EVERYDAY</p><h3>Botella térmica Daily</h3><div class="precio-row"><b>$ 59.900</b><button class="btn-mas" onclick="agregar(59900,'Botella térmica Daily','imagenes/botella.jpg')">+</button></div></div></div>
+      <div class="col-6 col-lg-3"><div class="producto"><div class="img-prod"><img src="imagenes/vaso.jpg"><span class="tag">Nuevo</span></div><p class="marca">EVERYDAY</p><h3>Vaso térmico 500ml</h3><div class="precio-row"><b>$ 39.900</b><button class="btn-mas" onclick="agregar(39900,'Vaso térmico 500ml','imagenes/vaso.jpg')">+</button></div></div></div>
+      <div class="col-6 col-lg-3"><div class="producto"><div class="img-prod"><img src="imagenes/termo.jpg"><span class="tag">Top</span></div><p class="marca">EVERYDAY</p><h3>Termo para café 750ml</h3><div class="precio-row"><b>$ 69.900</b><button class="btn-mas" onclick="agregar(69900,'Termo para café 750ml','imagenes/termo.jpg')">+</button></div></div></div>
+      <div class="col-6 col-lg-3"><div class="producto"><div class="img-prod"><img src="imagenes/taza.jpg"><span class="tag">Nuevo</span></div><p class="marca">EVERYDAY</p><h3>Taza cerámica minimalista</h3><div class="precio-row"><b>$ 29.900</b><button class="btn-mas" onclick="agregar(29900,'Taza cerámica minimalista','imagenes/taza.jpg')">+</button></div></div></div>
+    </div></div>
+    <div class="row g-3 mt-4 beneficios">
+      <div class="col-6 col-lg-3"><div class="beneficio-card"><span>🚚</span><b>Envío gratis</b><p>En pedidos +$100.000</p></div></div>
+      <div class="col-6 col-lg-3"><div class="beneficio-card"><span>🔒</span><b>Pago seguro</b><p>Nequi, Daviplata y tarjeta</p></div></div>
+      <div class="col-6 col-lg-3"><div class="beneficio-card"><span>↩️</span><b>Devolución fácil</b><p>7 días sin preguntas</p></div></div>
+      <div class="col-6 col-lg-3"><div class="beneficio-card"><span>💬</span><b>Soporte 24/7</b><p>Te respondemos al instante</p></div></div>
+    </div>
+    <p id="sin-resultados" class="sin-resultados">No hay productos en esta categoría 😕</p>
+  </section>
+
+  <!-- PEDIDOS -->
+  <section id="pantalla-pedidos" class="pantalla">
+    <button class="btn-volver" onclick="irA('inicio')">←</button>
+    <h2>MIS PEDIDOS</h2>
+    <p class="sub">Aquí está todo lo que has comprado en REFINED.</p>
+    <div id="lista-pedidos"></div>
+    <div id="sin-pedidos" class="caja-vacia"><p class="icono-grande">📦</p><h3>Aún no tienes pedidos</h3><p class="sub">Cuando compres algo, aquí te va a aparecer con su factura.</p><button class="btn btn-crema" onclick="irA('catalogo')">Ir a comprar →</button></div>
+    <div id="detalle-pedido" class="factura">
+      <div class="d-flex justify-content-between"><h3 id="det-numero">Pedido</h3><button class="btn-x" onclick="cerrarDetallePedido()">X</button></div>
+      <p id="det-fecha" class="gris-pequeno"></p>
+      <p class="linea-detalle"><b>Cliente:</b> <span id="det-cliente"></span><br><b>Teléfono:</b> <span id="det-telefono"></span><br><b>Dirección:</b> <span id="det-direccion"></span><br><b>Estado:</b> ✅ Pedido confirmado - En camino 🚚</p>
+      <div id="det-productos" class="borde-top"></div>
+      <p class="total-fila"><span>Total pagado</span><b id="det-total"></b></p>
+      <button class="btn btn-crema grande w-100" onclick="window.print()">🖨️ Imprimir factura</button>
+    </div>
+  </section>
+
+  <!-- ENTREGA -->
+  <section id="pantalla-entrega" class="pantalla">
+    <button class="btn-volver" onclick="irA('catalogo')">←</button>
+    <h2>¿CÓMO QUIERES RECIBIRLO?</h2>
+    <p class="pasos-top"><span>1. Productos</span> <b>2. Entrega</b> <span>3. Confirmar</span></p>
+    <div class="card p-4 text-start mx-auto" style="max-width:700px">
+      <label class="form-label">Nombre completo</label>
+      <input id="nombre" class="form-control" placeholder="¿Quién recibe?">
+      <label class="form-label mt-3">Teléfono</label>
+      <div class="campo-con-aviso"><input id="telefono" class="form-control" placeholder="300 123 4567"><div id="aviso-campo" class="aviso-campo">❗ Completa este campo</div></div>
+      <label class="form-label mt-3">Dirección</label>
+      <input id="direccion" class="form-control" placeholder="Calle, número, barrio y ciudad">
+      <button class="btn btn-crema grande w-100 mt-3" onclick="validarEntrega()">Confirmar pedido →</button>
+    </div>
+  </section>
+
+  <!-- FACTURA -->
+  <section id="pantalla-factura" class="pantalla">
+    <div class="factura">
+      <div class="factura-head"><h1>REFINED.</h1><p class="gris-pequeno">Factura de compra</p><p><b id="fact-numero">Pedido #0000</b> • <span id="fact-fecha"></span></p></div>
+      <div class="linea-detalle"><p><b>Cliente:</b> <span id="fact-cliente"></span></p><p><b>Teléfono:</b> <span id="fact-telefono"></span></p><p><b>Dirección:</b> <span id="fact-direccion"></span></p><p><b>Correo:</b> <span id="fact-correo"></span></p><p><b>Estado:</b> ✅ Pedido confirmado</p></div>
+      <div id="fact-productos" class="borde-top"></div>
+      <div class="totales"><p class="fila"><span>Subtotal</span><b id="fact-subtotal"></b></p><p class="fila"><span>Envío</span><b>Gratis</b></p><p class="fila total"><span>Total</span><b id="fact-total"></b></p></div>
+      <p class="texto-centro pequeno">¡Gracias por tu compra! Te contactaremos para coordinar la entrega.<br>REFINED - Bogotá, Colombia</p>
+    </div>
+    <div class="d-flex gap-2 mt-3 mx-auto" style="max-width:900px"><button class="btn btn-crema flex-fill" onclick="window.print()">🖨️ Imprimir / PDF</button><button class="btn btn-borde flex-fill" onclick="mostrarPedidos()">Ver mis pedidos →</button></div>
+  </section>
+
+  <!-- BOLSA -->
+  <div id="modal-bolsa" class="modal"><div class="modal-caja"><div class="d-flex justify-content-between"><h2>Tu bolsa</h2><button class="btn-x" onclick="cerrarBolsa()">X</button></div><div id="lista-bolsa"><p class="sub">Tu bolsa está vacía. Dale + a un producto.</p></div><div class="borde-top"><p class="fila"><span>Total de productos</span><b id="total-bolsa">$ 0 COP</b></p></div><button class="btn btn-crema grande w-100" onclick="cerrarBolsa(); irA('entrega')">Continuar →</button></div></div>
+  <button class="flotante" id="btn-flotante" onclick="abrirBolsa()">🛍️ Ver bolsa · $ 0 →</button>
+  <nav class="nav" id="barra-abajo">
+    <button onclick="irA('inicio')">🏠<br>Inicio</button>
+    <button onclick="irA('catalogo')">⊞<br>Catálogo</button>
+    <button onclick="mostrarPedidos()">📦<br>Mis pedidos</button>
+    <button onclick="abrirBolsa()">🛍️<br>Bolsa</button>
+  </nav>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
